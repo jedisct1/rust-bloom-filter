@@ -4,7 +4,6 @@ version = "3.0.2"
 authors = ["Frank Denis <github@pureftpd.org>"]
 description = "Bloom filter for space-efficient probabilistic set membership tests with configurable false-positive rates"
 license = "ISC"
-homepage = "https://github.com/jedisct1/rust-bloom-filter"
 repository = "https://github.com/jedisct1/rust-bloom-filter"
 edition = "2018"
 keywords = ["bloom", "bloom-filter", "probabilistic", "membership", "filter"]
