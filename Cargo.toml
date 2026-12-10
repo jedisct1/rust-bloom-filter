@@ -8,6 +8,7 @@ repository = "https://github.com/jedisct1/rust-bloom-filter"
 edition = "2018"
 keywords = ["bloom", "bloom-filter", "probabilistic", "membership", "filter"]
 readme = "README.md"
+include = ["/src/**/*.rs", "/README.md", "/LICENSE"]
 
 [target.'cfg(all(any(target_arch = "wasm32", target_arch = "wasm64"), target_os = "unknown"))'.dependencies]
 getrandom = { version = "0.2", optional = true, features = ["js"] }
