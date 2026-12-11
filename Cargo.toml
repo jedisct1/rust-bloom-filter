@@ -10,11 +10,11 @@ edition = "2018"
 keywords = ["bloom", "filter"]
 readme = "README.md"
 
-[target.'cfg(all(any(target_arch = "wasm32", target_arch = "wasm64"), target_os = "unknown"))'.dependencies]
-getrandom = { version = "0.2", optional = true, features = ["js"] }
+[target.'cfg(all(target_family = "wasm", any(target_os = "unknown", target_os = "none")))'.dependencies]
+getrandom = { version = "0.4.4", optional = true, features = ["wasm_js"] }
 
-[target.'cfg(not(all(any(target_arch = "wasm32", target_arch = "wasm64"), target_os = "unknown")))'.dependencies]
-getrandom = { version = "0.2", optional = true }
+[target.'cfg(not(all(target_family = "wasm", any(target_os = "unknown", target_os = "none"))))'.dependencies]
+getrandom = { version = "0.4.4", optional = true }
 
 [dependencies]
 siphasher = "1.0.1"

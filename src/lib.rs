@@ -16,8 +16,6 @@ use std::fmt::{self, Debug};
 use std::hash::{Hash, Hasher};
 use std::marker::PhantomData;
 
-#[cfg(feature = "random")]
-use getrandom::getrandom;
 use siphasher::sip::SipHasher13;
 
 pub mod reexports {
@@ -92,7 +90,7 @@ impl<T: ?Sized> Bloom<T> {
     #[cfg(feature = "random")]
     pub fn new(bitmap_size: usize, items_count: usize) -> Result<Self, &'static str> {
         let mut seed = [0u8; 32];
-        getrandom(&mut seed).map_err(|_| "Could not generate random seed")?;
+        getrandom::fill(&mut seed).map_err(|_| "Could not generate random seed")?;
         let res = Self::new_with_seed(bitmap_size, items_count, &seed)?;
         Ok(res)
     }
