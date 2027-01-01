@@ -1,4 +1,4 @@
-// (C)opyleft 2013-2024 Frank Denis
+// (C)opyleft 2013-2027 Frank Denis
 // Licensed under the ICS license (https://opensource.org/licenses/ISC)
 
 #![doc = include_str!("../README.md")]
